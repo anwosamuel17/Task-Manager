@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task & Contact Manager</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+  <div class="main-container">
+    <header>
+      <h1>Task & Contact Manager</h1>
+      <p>Organise your tasks and contacts</p>
+    </header>
+
+    <section class="dashboard">
+
+      <div class="stat-card">
+        <h2 id="totalTasks">5</h2>
+        <p>Total Tasks</p>
+      </div>
+
+      <div class="stat-card">
+        <h2 id="completedTasks">3</h2>
+        <p>Completed</p>
+      </div>
+
+      <div class="stat-card">
+        <h2 id="pendingTasks">2</h2>
+        <p>Pending</p>
+      </div>
+
+      <div class="stat-card">
+        <h2 id="totalContacts">4</h2>
+        <p>Contact</p>
+      </div>
+
+    </section>
+
+    <section class="container">
+
+      <div class="search-navigation">
+        <div class="tab-container">
+          <button class="tab active" id="task-button">Tasks</button>
+          <button class="tab" id="contact-button">Contacts</button>
+        </div>
+        <input type="text" placeholder="Search ..." id="searchInput">
+      </div>
+
+      <div class="form-field1">
+        <form class="task-form">
+          <p>Task Title</p>
+          <input type="text" placeholder="E.g.. Update document" id="task-title">
+          <p>Due Date</p>
+          <input type="date" placeholder="mm/dd/yyyy" id="due-date">
+          <p>Priority</p>
+          <!-- <label for="priority"></label> -->
+          <select id="priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select> <br> <br>
+          <button type="submit" id="create-task">Create Task</button>
+        </form>
+      </div>
+
+      <div class="form-field2 hidden">
+        <form class="contact-form">
+          <p>Full Name</p>
+          <input type="text" placeholder="E.g.. Jane Doe" id="full-name">
+          <p>Email</p>
+          <input type="email" placeholder="@example.com" id="contact-email">
+          <p>Phone</p>
+          <input type="tel" placeholder="08123456789" id="contact-phone">
+          <p>Category</p>
+          <!-- <label for="category"></label> -->
+          <select id="contact-category" name="contact-category">
+            <option value="frontend">Frontend</option>
+            <option value="backend">Backend</option>
+            <option value="quality-assurance">Quality Assurance</option>
+            <option value="dev-ops">Dev-Ops</option>
+          </select> <br> <br>
+          <button type="submit" id="create-contact">Create Contact</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="task-list" id="taskList">
+
+      <div class="task-card">
+        <div class="task-heading">
+        <input type="checkbox">
+        <p>Launch beta version dashboard</p>
+        </div>
+        <div class="task-details">
+        <p>2026-11-20</p>
+        <span class="priority-high">high</span>
+        </div>
+      </div>
+
+      <div class="task-card" id="taskCard">
+        <div class="task-heading">
+        <input type="checkbox">
+        <p>Review student array submissions</p>
+        </div>
+        <div class="task-details">
+        <p>2026-11-15</p>
+        <span class="priority-med">medium</span>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-heading">
+        <input type="checkbox">
+        <p>Optimize local storage synchronization</p>
+        </div>
+        <div class="task-details">
+        <p>2026-11-15</p>
+        <span class="priority-low">low</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-list hidden" id="contactList">
+
+      <div class="contact-card">
+        <div class="contact-heading">
+         <p>Jerry Jerry</p>
+        <p>jerry@example.com</p>
+        </div>
+        <div class="contact-details">
+        <p>0811236789</p>
+        <span class="category-sp">Backend</span>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-heading">
+        <p>Kemi Kemi</p>
+        <p>kemi@example.com</p>
+        </div>
+        <div class="contact-details">
+        <p>0811236789</p>
+        <span class="category-sp">QA</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </div>
+</body>
+
+</html>
