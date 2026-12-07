@@ -15,7 +15,6 @@ body {
   align-items: center;
   color: #fff;
   font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-
 }
 
 .main-container {
@@ -288,7 +287,96 @@ p {
     
 }
 
+ .modal.hidden {
+    display:none;
+    
+}
+
 .active {
     background-color: #75777a;
     color: white;
+}
+
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 50%;
+  margin: 25%;
+
+  color: #5d5d5f;
+  background: floralwhite;
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  z-index: 1000;
+  
+
+}
+
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    /* border: 2px solid red; */
+
+}
+
+#modalButton {
+  display: flex;
+  justify-content: space-between;
+  width: 230px;
+  /* border: 2px solid red; */
+
+}
+
+#modalButton > button {
+  width: 85px;
+  height: 45px;
+  border: none;
+  color: #fff;
+  background-color: grey;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+#modalButton > button:hover {
+  background-color: green;
+}
+
+
+ img{
+ width: 16px;
+ height: 16px;
+
+}
+
+#yesModal {
+  display: flex;
+  align-items: center;
+  background-color: #ced1cf;
+  padding: 0px 5px;
+  /* border: 2px solid red; */
+  border-radius: 30px;
+
+}
+
+#yesModal > button {
+  width: 80px;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+}
+
+#yesModal:hover {
+  border: 2px dotted red;
+  background-color: grey;
+
 }

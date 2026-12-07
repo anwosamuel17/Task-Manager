@@ -96,6 +96,8 @@ taskList.addEventListener("change", function (event) {
     );
 
     task.completed = event.target.checked;
+
+    saveTasks();
     renderTasks();
     updateTaskCounter();
 
@@ -267,6 +269,8 @@ taskFormElement.addEventListener("submit", function (event) {
   updateTaskCounter();
   taskFormElement.reset();
   editTaskId = null;
+updateTaskBtn.textContent = "Create Task";
+
 });
 
 // To create and submit contact with validation
@@ -307,11 +311,28 @@ contactFormElement.addEventListener("submit", function (event) {
     phone: contactPhone.value,
     category: contactCategory.value
   };
-  contacts.push(newContact);
-  renderContacts();
+
+if (editContactId === null) {
+    contacts.push(newContact);
+} else {
+    let contactToUpdate = contacts.find(function(contact) {
+        return contact.id === editContactId;
+    });
+
+    contactToUpdate.fullName = fullName.value;
+    contactToUpdate.email = contactEmail.value;
+    contactToUpdate.phone = contactPhone.value;
+    contactToUpdate.category = contactCategory.value;
+
+    updateContactBtn.textContent = "Create Contact";
+
+}  
+renderContacts();
   saveContacts();
   updateContactCounter();
   contactFormElement.reset();
+  editContactId = null;
+  updateContactBtn.textContent = "Create Contact";
 });
 
 // To save tasks and contacts to local storage
@@ -346,37 +367,35 @@ updateContactCounter();
 // To delete a task and contact
 taskList.addEventListener("click", function(event) {
     if (event.target.classList.contains("bin-icon")) {
-      let taskID = Number(event.target.dataset.id);
 
-      tasks = tasks.filter(function(task) {
-        return task.id !== taskID;
-    });
-
-saveTasks();
-renderTasks();
-updateTaskCounter();
+       itemToDelete = {
+    type: "task",
+    id: Number(event.target.dataset.id)
+};
+        deleteMessage.textContent = "Are you sure you want to delete this task?";
+        deleteModal.classList.remove("hidden");
     }
 });
 
 
+
+
 contactList.addEventListener("click", function(event) {
-  if (event.target.classList.contains("bin-icon2")) {
-      let contactID = Number(event.target.dataset.id);
+    if (event.target.classList.contains("bin-icon2")) {
 
-      contacts = contacts.filter(function(contact) {
-        return contact.id !== contactID;
-
-      });
-
-saveContacts();
-renderContacts();
-updateContactCounter();
-  }
+        itemToDelete = {
+            type: "contact",
+            id: Number(event.target.dataset.id)
+        };
+        deleteMessage.textContent = "Are you sure you want to delete this contact?";
+        deleteModal.classList.remove("hidden");
+    }
 });
 
 
 // editing submitted tasks
 let editTaskId = null;
+let updateTaskBtn = document.getElementById("create-task");
 
 taskList.addEventListener("click", function(event) {
   if (event.target.classList.contains('edit-icon')) {
@@ -391,7 +410,87 @@ taskTitle.value = taskToEdit.title;
 dueDate.value = taskToEdit.dueDate;
 priority.value = taskToEdit.priority;
 
+updateTaskBtn.textContent = "Update Task";
 
   }
-     
+  
 });
+
+let editContactId = null;
+let updateContactBtn = document.getElementById("create-contact")
+
+contactList.addEventListener("click", function(event) {
+  if(event.target.classList.contains('edit-icon2')) {
+    let contactId = Number(event.target.dataset.id);
+    
+     editContactId = contactId;
+    let contactToEdit = contacts.find(function(contact) {
+
+      return contact.id === editContactId;
+    });
+    fullName.value = contactToEdit.fullName;
+    contactEmail.value = contactToEdit.email;
+    contactPhone.value = contactToEdit.phone;
+    contactCategory.value = contactToEdit.category;
+  }
+  updateContactBtn.textContent = "Update Contact";
+});
+ 
+
+let deleteModal = document.getElementById("deleteModal");
+let cancelDelete = document.getElementById("cancelDelete");
+let confirmDelete = document.getElementById("confirmDelete");
+
+let itemToDelete = null;
+
+confirmDelete.addEventListener("click", function() {
+
+    if (itemToDelete === null) return;
+
+    if (itemToDelete.type === "task") {
+
+        tasks = tasks.filter(function(task) {
+            return task.id !== itemToDelete.id;
+        });
+
+        saveTasks();
+        renderTasks();
+        updateTaskCounter();
+
+    } else if (itemToDelete.type === "contact") {
+
+        contacts = contacts.filter(function(contact) {
+            return contact.id !== itemToDelete.id;
+        });
+         updateContactBtn.textContent = "Create Contact";
+
+        saveContacts();
+        renderContacts();
+        updateContactCounter();
+    }
+
+    deleteModal.classList.add("hidden");
+    itemToDelete = null;
+});
+
+cancelDelete.addEventListener("click", function() {
+
+    deleteModal.classList.add("hidden");
+
+     itemToDelete = null;
+
+     return updateContactBtn.textContent = "Create Contact";
+
+     
+
+
+});
+
+let deleteMessage = document.getElementById("deleteMessage");
+
+
+if (itemToDelete.type === "task") {
+
+} else if (itemToDelete.type === "contact") {
+  
+}
